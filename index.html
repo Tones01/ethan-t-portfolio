@@ -3,210 +3,354 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ethan Tonnies, systems and AI operations</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Tonnies · Marketing, operations and systems</title>
+<meta name="description" content="Ethan Tonnies, Saskatoon. Product launches, trade events and the systems behind them: case studies, experience and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  html, body { margin:0; padding:0; background:#ffffff; scroll-behavior:smooth; }
+  html, body { margin:0; padding:0; background:#fff; scroll-behavior:smooth; }
   * { box-sizing:border-box; }
+  body { font-family:'Inter', system-ui, sans-serif; color:#0c2236; -webkit-font-smoothing:antialiased; }
   a { color:#0c2236; }
-  ::selection { background:#fff4ec; color:#0c2236; }
-  .wrap { max-width:1040px; margin:0 auto; padding-left:32px; padding-right:32px; }
-  .eyebrow { font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.06em; color:#5b6775; }
-  .h2 { font-size:32px; font-weight:600; line-height:1.15; letter-spacing:-0.02em; margin:0; color:#0c2236; }
-  .h3 { font-size:28px; font-weight:600; line-height:1.2; letter-spacing:-0.015em; margin:0 0 14px; max-width:30ch; text-wrap:balance; color:#0c2236; }
+  ::selection { background:#fff4ec; }
+  img { max-width:100%; display:block; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 32px; }
+  .eyebrow { font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.06em; color:#5b6775; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#f26a21; margin-right:8px; vertical-align:1px; }
+  h1 { font-size:58px; font-weight:600; line-height:1.04; letter-spacing:-.03em; margin:18px 0 22px; max-width:17ch; text-wrap:balance; }
+  h2 { font-size:32px; font-weight:600; line-height:1.15; letter-spacing:-.02em; margin:0; }
   .lede { margin:0 0 18px; font-size:18px; line-height:1.65; color:#5b6775; max-width:64ch; text-wrap:pretty; }
   .chip { display:inline-flex; white-space:nowrap; font-size:12px; color:#5b6775; border:1px solid #dde2e8; border-radius:99px; padding:4px 11px; }
-  .num { font-family:'IBM Plex Mono', monospace; font-size:13px; color:#5b6775; margin-bottom:14px; }
-  .metric { font-size:30px; font-weight:600; line-height:1.1; letter-spacing:-0.02em; color:#0c2236; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:24px; }
+  .metric { font-size:30px; font-weight:600; line-height:1.1; letter-spacing:-.02em; }
   .metriclabel { font-size:13px; line-height:1.4; color:#5b6775; margin-top:6px; }
-  .row { display:flex; flex-wrap:wrap; gap:6px 32px; margin:0 0 24px; }
-  .rowlabel { flex:0 0 140px; font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; padding-top:4px; color:#0c2236; }
-  .rowbody { flex:1 1 420px; min-width:0; font-size:16px; line-height:1.7; color:#5b6775; text-wrap:pretty; }
-  .subhead { font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#0c2236; margin:36px 0 12px; }
-  .cardtitle { font-size:16px; font-weight:600; color:#0c2236; line-height:1.3; }
-  .cardsub { font-size:14px; line-height:1.5; color:#5b6775; margin-top:4px; }
-  .note { font-size:14px; line-height:1.6; color:#5b6775; margin:14px 0 32px; }
-  .caption { font-size:13px; color:#5b6775; background:#ffffff; padding:10px 14px; border-top:1px solid #dde2e8; }
-  .btn { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; color:#ffffff; background:#0c2236; padding:10px 16px; border-radius:8px; text-decoration:none; }
+  .btn { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; color:#fff; background:#0c2236; padding:10px 16px; border-radius:8px; text-decoration:none; }
   .btn:hover { background:#1d3a55; }
-  .barval { font-size:20px; font-weight:600; color:#0c2236; white-space:nowrap; }
-  .year { font-family:'IBM Plex Mono', monospace; font-size:13px; color:#5b6775; }
-  .navlink { color:#5b6775; text-decoration:none; }
-  .navlink:hover { color:#0c2236; }
-  .sechead { display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:8px; }
-  @media (max-width: 720px) { .hero-h1 { font-size:36px !important; } .h3 { font-size:24px; } }
+  .btn.ghost { background:#fff; color:#0c2236; border:1px solid #dde2e8; }
+  .btn.ghost:hover { border-color:#0c2236; }
+  header.top { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid #dde2e8; }
+  header.top .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
+  .brand { font-weight:600; font-size:16px; text-decoration:none; }
+  nav { display:flex; gap:24px; flex-wrap:wrap; font-size:15px; }
+  nav a { color:#5b6775; text-decoration:none; } nav a:hover { color:#0c2236; }
+  section { scroll-margin-top:70px; }
+  .sechead { display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:24px; }
+
+  /* case studies */
+  details.case { border-top:1px solid #dde2e8; }
+  details.case:last-of-type { border-bottom:1px solid #dde2e8; }
+  details.case > summary { list-style:none; cursor:pointer; padding:36px 0; display:grid; grid-template-columns:56px 1fr auto; gap:8px 20px; align-items:start; }
+  details.case > summary::-webkit-details-marker { display:none; }
+  details.case > summary:focus-visible { outline:2px solid #f26a21; outline-offset:4px; border-radius:6px; }
+  .num { font-family:'IBM Plex Mono', monospace; font-size:13px; color:#5b6775; padding-top:8px; }
+  .ctitle { font-size:26px; font-weight:600; line-height:1.2; letter-spacing:-.015em; margin:0 0 10px; max-width:32ch; text-wrap:balance; }
+  .cdesc { font-size:16px; line-height:1.6; color:#5b6775; margin:0 0 14px; max-width:62ch; }
+  .toggle { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; font-size:14px; font-weight:500; border:1px solid #dde2e8; border-radius:99px; padding:8px 14px; margin-top:4px; }
+  .toggle .chev { transition:transform .2s ease; display:inline-block; }
+  .toggle .when-open { display:none; }
+  details[open] .toggle .when-open { display:inline; } details[open] .toggle .when-closed { display:none; }
+  details[open] .toggle .chev { transform:rotate(180deg); }
+  details.case > summary:hover .toggle { border-color:#0c2236; }
+  .body { padding:0 0 48px 76px; }
+  .stats { border-top:1px solid #dde2e8; border-bottom:1px solid #dde2e8; padding:22px 0; margin:0 0 32px; }
+  .row { display:flex; flex-wrap:wrap; gap:6px 32px; margin:0 0 22px; }
+  .rowlabel { flex:0 0 150px; font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding-top:4px; }
+  .rowbody { flex:1 1 420px; min-width:0; font-size:16px; line-height:1.7; color:#5b6775; text-wrap:pretty; }
+  .rowbody p { margin:0 0 10px; }
+  figure { margin:0; border:1px solid #dde2e8; border-radius:10px; overflow:hidden; background:#eef1f4; }
+  figcaption { font-size:13px; color:#5b6775; background:#fff; padding:10px 14px; border-top:1px solid #dde2e8; }
+  .pics { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; margin:8px 0 28px; }
+  .pics img { width:100%; height:260px; object-fit:cover; }
+  .quote { border-left:3px solid #f26a21; padding:4px 0 4px 20px; margin:8px 0 28px; }
+  .quote p { font-size:18px; line-height:1.6; margin:0 0 10px; color:#0c2236; text-wrap:pretty; }
+  .quote cite { font-style:normal; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:#5b6775; }
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin:4px 0 28px; }
+  .node { flex:1 1 150px; min-width:150px; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px; }
+  .node.hot { background:#fff4ec; border-color:#f26a21; }
+  .node b { display:block; font-size:15px; } .node span { display:block; font-size:14px; line-height:1.5; color:#5b6775; margin-top:4px; }
+  .arrow { display:flex; align-items:center; color:#7a8591; }
+  .screens { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; margin:8px 0 24px; }
+  .screens a { display:block; text-decoration:none; border:1px solid #dde2e8; border-radius:10px; overflow:hidden; transition:border-color .15s, box-shadow .15s; }
+  .screens a:hover, .screens a:focus-visible { border-color:#0c2236; box-shadow:0 10px 26px rgba(12,34,54,.12); }
+  .screens img { width:100%; aspect-ratio:1440/864; object-fit:cover; object-position:top; }
+  .screens .cap { font-size:13px; color:#5b6775; padding:10px 14px; border-top:1px solid #dde2e8; background:#fff; }
+  .screens .cap b { color:#0c2236; font-weight:600; }
+  .screens a.wide { grid-column:1 / -1; }
+
+  /* experience */
+  .job { display:grid; grid-template-columns:170px 1fr; gap:6px 28px; padding:28px 0; border-top:1px solid #dde2e8; }
+  .job:last-child { border-bottom:1px solid #dde2e8; }
+  .years { font-family:'IBM Plex Mono', monospace; font-size:13px; color:#5b6775; padding-top:4px; }
+  .role { font-size:19px; font-weight:600; margin:0; }
+  .org { font-size:15px; color:#5b6775; margin:2px 0 10px; }
+  .job ul { margin:0; padding-left:18px; color:#5b6775; font-size:15.5px; line-height:1.65; }
+  .job li { margin-bottom:4px; }
+
+  .about { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:40px; }
+  .about p { font-size:17px; line-height:1.7; color:#5b6775; margin:0 0 16px; }
+  .skills { display:grid; gap:14px; }
+  .skill b { display:block; font-size:13px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:4px; }
+  .skill span { font-size:15px; line-height:1.55; color:#5b6775; }
+
+  .also { display:grid; grid-template-columns:220px 1fr; gap:6px 28px; padding:22px 0; border-top:1px solid #dde2e8; border-bottom:1px solid #dde2e8; }
+  .also b { font-size:16px; } .also span { font-size:15.5px; line-height:1.6; color:#5b6775; }
+
+  @media (max-width: 760px) {
+    .wrap { padding:0 20px; }
+    h1 { font-size:38px; }
+    h2 { font-size:26px; }
+    details.case > summary { grid-template-columns:1fr; padding:28px 0; }
+    .num { padding-top:0; }
+    .ctitle { font-size:22px; }
+    .body { padding:0 0 36px; }
+    .pics, .screens { grid-template-columns:1fr; }
+    .pics img { height:220px; }
+    .job, .about, .also { grid-template-columns:1fr; }
+    .rowlabel { flex-basis:100%; }
+    nav { gap:16px; font-size:14px; }
+    .arrow { transform:rotate(90deg); width:100%; justify-content:center; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .toggle .chev { transition:none; } }
 </style>
-</helmet>
-<div style="background:#ffffff; color:#0c2236; font-family:'Inter', system-ui, sans-serif; min-height:100vh; width:100%; overflow-x:hidden;">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Ethan Tonnies</a>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
 
-  <nav style="position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.94); border-bottom:1px solid #dde2e8;">
-    <div class="wrap" style="padding-top:16px; padding-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
-      <a href="#top" style="font-weight:600; font-size:16px; color:#0c2236; text-decoration:none;">Ethan Tonnies</a>
-      <div style="display:flex; gap:24px; flex-wrap:wrap; font-size:14px;">
-        <a class="navlink" href="#how">How I work</a>
-        <a class="navlink" href="#work">Work</a>
-        <a class="navlink" href="#timeline">AI timeline</a>
-        <a class="navlink" href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
-
-  <section id="top" class="wrap" style="padding-top:112px; padding-bottom:72px;">
-    <div class="eyebrow" style="display:flex; align-items:center; gap:10px; margin-bottom:24px;">
-      <span aria-hidden="true" style="width:8px; height:8px; border-radius:99px; background:#f26a21; display:inline-block;"></span>
-      Operations, systems and AI &#183; Saskatoon, SK
-    </div>
-    <h1 class="hero-h1" style="font-size:56px; font-weight:600; line-height:1.05; letter-spacing:-0.03em; margin:0 0 24px; max-width:18ch; text-wrap:balance;">I turn manual work into systems people actually use.</h1>
-    <p class="lede" style="font-size:19px; max-width:60ch;">I use AI to build fast, then ship whatever the team will adopt. Sometimes that's an agent. Often it's a one-click refresh nobody has to learn. Six years across marketing and operations at a cannabis distributor, a consumer brand group and a SaaS company, most of it spent fixing the systems behind the work.</p>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; margin-top:56px; padding-top:28px; border-top:1px solid #dde2e8;">
+<main id="top">
+  <section class="wrap" style="padding-top:96px; padding-bottom:64px;">
+    <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Marketing, operations and systems · Saskatoon, SK</div>
+    <h1>Programs, events and the systems behind them.</h1>
+    <p class="lede">I work the B2B side of marketing and operations: launching products, running trade events, and building the systems that keep sales, purchasing and the warehouse working from the same numbers. Six years across a cannabis distributor, a consumer brand group and a SaaS company.</p>
+    <div class="metrics" style="margin-top:48px; padding-top:28px; border-top:1px solid #dde2e8;">
+      <div><div class="metric">150</div><div class="metriclabel">Attendees at the trade show I created</div></div>
+      <div><div class="metric">Sold out</div><div class="metriclabel">First run of a product launch with no existing category</div></div>
+      <div><div class="metric">62% &rarr; 94%</div><div class="metriclabel">Product data accuracy</div></div>
       <div><div class="metric">14 hrs</div><div class="metriclabel">Manual work removed every week</div></div>
-      <div><div class="metric">62% &#8594; 94%</div><div class="metriclabel">Product data accuracy</div></div>
-      <div><div class="metric">12%</div><div class="metriclabel">Less spent on shipping per dollar sold</div></div>
-      <div><div class="metric">Since 2022</div><div class="metriclabel">Using AI every day</div></div>
     </div>
   </section>
 
-  <section id="how" style="background:#eef1f4; border-top:1px solid #dde2e8; border-bottom:1px solid #dde2e8;">
-    <div class="wrap" style="padding-top:88px; padding-bottom:88px;">
-      <div class="sechead">
-        <h2 class="h2">How I work</h2>
-        <span class="eyebrow">Rules for code, judgment for AI</span>
-      </div>
-      <p class="lede" style="margin-top:16px;">Before I build anything, I ask one question: does this task have the same right answer every time? If it does, it gets plain automation that is cheap, testable and boring in the best way. If it takes judgment, that's where AI earns its place, with guardrails and a person signing off.</p>
-      <div style="background:#ffffff; border:1px solid #dde2e8; border-radius:12px; padding:24px 16px; margin-top:28px;"><div style="overflow-x: auto; padding: 8px 0 4px;"><div role="group" aria-label="Decision diagram: plain automation when the answer is always the same, AI with guardrails when it takes judgment" style="position: relative; width: 980px; height: 320px; margin: 0 auto;"><svg role="img" aria-label="From A repetitive task to the question: same answer every time?" width="79" height="8" viewBox="0 0 79 8" preserveAspectRatio="none" style="position: absolute; left: 220px; top: 156px; width: 79px; height: 8px; overflow: visible; fill: none; stroke: #7a8591; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#7a8591" stroke="none" style="stroke: none; fill: #7a8591; fill: context-stroke"/></marker></defs><path d="M 0 4 L 75 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg><svg aria-hidden="true" width="8" height="26" viewBox="0 0 8 26" preserveAspectRatio="none" style="position: absolute; left: 416px; top: 64px; width: 8px; height: 26px; overflow: visible; fill: none; stroke: #7a8591; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 26"></path></svg><svg role="img" aria-label="If yes, to plain automation" width="219" height="8" viewBox="0 0 219 8" preserveAspectRatio="none" style="position: absolute; left: 420px; top: 60px; width: 219px; height: 8px; overflow: visible; fill: none; stroke: #7a8591; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#7a8591" stroke="none" style="stroke: none; fill: #7a8591; fill: context-stroke"/></marker></defs><path d="M 0 4 L 215 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg><svg aria-hidden="true" width="8" height="26" viewBox="0 0 8 26" preserveAspectRatio="none" style="position: absolute; left: 416px; top: 230px; width: 8px; height: 26px; overflow: visible; fill: none; stroke: #7a8591; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 26"></path></svg><svg role="img" aria-label="If no, to AI for the judgment call" width="219" height="8" viewBox="0 0 219 8" preserveAspectRatio="none" style="position: absolute; left: 420px; top: 252px; width: 219px; height: 8px; overflow: visible; fill: none; stroke: #7a8591; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#7a8591" stroke="none" style="stroke: none; fill: #7a8591; fill: context-stroke"/></marker></defs><path d="M 0 4 L 215 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg><div style="position: absolute; left: 20px; top: 120px; width: 200px; height: 80px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; color: #0c2236; border: 1px solid #dde2e8; border-radius: 8px; font-size: 15px; line-height: 21px; "><span><b>A repetitive task</b><br>someone does by hand</span></div><div style="position: absolute; left: 300px; top: 90px; width: 240px; height: 140px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #eef1f4; color: #0c2236; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); font-size: 15px; line-height: 21px;"><span><b>Same answer<br>every time?</b></span></div><div style="position: absolute; left: 640px; top: 20px; width: 320px; height: 88px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; color: #0c2236; border: 1px solid #dde2e8; border-radius: 8px; font-size: 15px; line-height: 21px; "><span><b>Plain automation</b><br>Power Query, SQL, Power Automate. Testable, $0 a run.</span></div><div style="position: absolute; left: 640px; top: 212px; width: 320px; height: 88px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff4ec; color: #0c2236; border: 1px solid #f26a21; border-radius: 8px; font-size: 15px; line-height: 21px; "><span><b>AI for the judgment call</b><br>Guardrails, evals, and a person approves.</span></div><div style="position: absolute; left: 440px; top: 36px; width: 40px; text-align: center; font-size: 13px; line-height: 16px; color: #5b6775;">yes</div><div style="position: absolute; left: 440px; top: 268px; width: 32px; text-align: center; font-size: 13px; line-height: 16px; color: #5b6775;">no</div></div></div></div>
-      <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:24px;"><div style="flex:1 1 220px; min-width:220px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:20px 22px;"><div class="cardtitle">Measure, don't assume</div><div class="cardsub" style="margin-top:8px;">If I can't put a number on whether it works, it isn't done. THC accuracy became a score the team can track.</div></div><div style="flex:1 1 220px; min-width:220px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:20px 22px;"><div class="cardtitle">Meet people where they work</div><div class="cardsub" style="margin-top:8px;">Adoption beats elegance. If the team lives in Excel, the first version lives in Excel.</div></div><div style="flex:1 1 220px; min-width:220px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:20px 22px;"><div class="cardtitle">Least access by default</div><div class="cardsub" style="margin-top:8px;">Agents get read-only access and a person approves anything that spends money.</div></div></div>
-    </div>
-  </section>
+  <section id="work" style="background:#f6f8fa; padding:80px 0;">
+    <div class="wrap">
+      <div class="sechead"><h2>Selected work</h2><span class="eyebrow">Open any case study for the full story</span></div>
 
-  <section id="work" class="wrap" style="padding-top:96px; padding-bottom:40px;">
-    <div class="sechead" style="margin-bottom:24px;">
-      <h2 class="h2">Selected work</h2>
-      <span class="eyebrow">Five case studies</span>
-    </div>
-    
-    <article style="border-top:1px solid #dde2e8; padding:56px 0;">
-      <div>
-        <div class="num">01</div>
-        <div style="min-width:0;">
-          <h3 class="h3">Purchasing agent: AI where judgment matters, code everywhere else</h3>
-          <p class="lede">A team of AI agents that drafts the weekly purchase plan for a fictional cannabis distributor, built on the purchasing rules I know from Open Fields. A person approves every PO.</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;"><span class="chip">MCP server</span><span class="chip">Claude skill</span><span class="chip">Supabase / Postgres</span><span class="chip">Next.js on Vercel</span><span class="chip">Portfolio project</span></div>
-          <div style="border-top:1px solid #dde2e8; border-bottom:1px solid #dde2e8; margin:28px 0 36px;"><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:24px; padding:22px 0;"><div><div class="metric">14</div><div class="metriclabel">Read-only MCP tools</div></div><div><div class="metric">155</div><div class="metriclabel">Workbook formulas, zero errors</div></div><div><div class="metric">~40K</div><div class="metriclabel">Tokens of tool output per run</div></div><div><div class="metric">100%</div><div class="metriclabel">Of POs approved by a person</div></div></div></div><div class="row"><div class="rowlabel">The problem</div><div class="rowbody">Weekly purchasing is mostly math with a few hard calls mixed in. Sales speed, weeks of stock and case pack rounding have one right answer. Promotions, new launches and slow-moving stock need judgment. Handing all of it to an AI makes the math expensive and untestable; doing all of it by hand buries the hard calls.</div></div><div class="row"><div class="rowlabel">How I split it</div><div class="rowbody">Database views run every rule: 12-week sales speed, trend, weeks of stock now and at arrival, reorder triggers, top-seller targets, promo lift, launch quantities from similar products, and case pack rounding. Same input, same answer, at $0 a run. The AI only reviews the lines the engine flags (urgent, promo, new launch, no similar products, oversized case pack, dead stock), writes a plain-English reason on each, and routes aging stock to the right team.</div></div><div class="subhead">How the agent reaches the data</div><div style="overflow-x: auto; padding: 8px 0 4px;"><div role="group" aria-label="How the purchasing agent reaches the data: agent, MCP server, read-only role, database" style="position: relative; width: 1016px; height: 128px; margin: 0 auto;"><svg role="img" aria-label="From the Claude agent to the MCP server" width="71" height="8" viewBox="0 0 71 8" preserveAspectRatio="none" style="position: absolute; left: 200px; top: 60px; width: 71px; height: 8px; overflow: visible; fill: none; stroke: #7a8591; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#7a8591" stroke="none" style="stroke: none; fill: #7a8591; fill: context-stroke"/></marker></defs><path d="M 0 4 L 67 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg><svg role="img" aria-label="From the MCP server to the read-only database role" width="71" height="8" viewBox="0 0 71 8" preserveAspectRatio="none" style="position: absolute; left: 472px; top: 60px; width: 71px; height: 8px; overflow: visible; fill: none; stroke: #7a8591; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#7a8591" stroke="none" style="stroke: none; fill: #7a8591; fill: context-stroke"/></marker></defs><path d="M 0 4 L 67 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg><svg role="img" aria-label="From the read-only role to Supabase Postgres" width="71" height="8" viewBox="0 0 71 8" preserveAspectRatio="none" style="position: absolute; left: 744px; top: 60px; width: 71px; height: 8px; overflow: visible; fill: none; stroke: #7a8591; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#7a8591" stroke="none" style="stroke: none; fill: #7a8591; fill: context-stroke"/></marker></defs><path d="M 0 4 L 67 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg><div style="position: absolute; left: 0px; top: 16px; width: 200px; height: 96px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; color: #0c2236; border: 1px solid #dde2e8; border-radius: 8px; font-size: 15px; line-height: 21px; "><span><b>Claude agent</b><br>follows the skill playbook</span></div><div style="position: absolute; left: 272px; top: 16px; width: 200px; height: 96px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff4ec; color: #0c2236; border: 1px solid #f26a21; border-radius: 8px; font-size: 15px; line-height: 21px; "><span><b>MCP server</b><br>14 read-only tools, key required</span></div><div style="position: absolute; left: 544px; top: 16px; width: 200px; height: 96px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; color: #0c2236; border: 1px solid #dde2e8; border-radius: 8px; font-size: 15px; line-height: 21px; "><span><b>Read-only role</b><br>SELECT only, 15s timeout</span></div><div style="position: absolute; left: 816px; top: 16px; width: 200px; height: 96px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; color: #0c2236; border: 1px solid #dde2e8; border-radius: 8px; font-size: 15px; line-height: 21px; "><span><b>Supabase Postgres</b><br>rules engine in SQL</span></div></div></div><div class="subhead">How a plan gets made</div><div style="display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin:8px 0 0;"><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">SQL engine</div><div class="cardsub">Drafts every PO line from the rules</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#fff4ec; border:1px solid #f26a21; border-radius:8px; padding:14px 16px;"><div class="cardtitle">AI review</div><div class="cardsub">Only the flagged lines</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Approver</div><div class="cardsub">A person signs off every PO</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Excel + summary</div><div class="cardsub">Workbook and a short note on trouble LPs</div></div></div><div class="row"><div class="rowlabel">Guardrails</div><div class="rowbody">The database role can only read, runs in read-only transactions and times out after 15 seconds. Every request needs a key, compared in constant time. Every tool is marked read-only for MCP clients. The answer key for evals sits in a separate schema the server cannot see.</div></div><div class="row"><div class="rowlabel">Checked</div><div class="rowbody">Every purchasing rule is checked across every SKU, not a sample: whole case packs, targets of 6 to 8 weeks, no reorders on limited editions or delisted SKUs, aging buckets matching weeks of stock. The skill was tested end to end against the live server: 155 formulas, zero errors, totals matching the exports.</div></div><div class="row"><div class="rowlabel">Who uses it</div><div class="rowbody">Built for a purchasing approver, on made-up data scaled to about half of a real distributor's catalogue. It is a portfolio project and is not in use at Open Fields.</div></div><div class="row"><div class="rowlabel">Next</div><div class="rowbody">Judgment evals scored against the hidden answer key, tracing with Langfuse for cost and failures, and packaging the skill and server together as a Claude plugin.</div></div><div style="margin-top:8px;"><a class="btn" href="https://github.com/Tones01/purchasing-agent">View the repo on GitHub &#8599;</a></div>
-        </div>
-      </div>
-    </article>
-    
-    <article style="border-top:1px solid #dde2e8; padding:56px 0;">
-      <div>
-        <div class="num">02</div>
-        <div style="min-width:0;">
-          <h3 class="h3">Product information platform: batch-accurate THC and sales visibility</h3>
-          <p class="lede">Retailers were passing over products because the THC they saw was wrong, and sales couldn't see what was arriving. I built one source of product information in Excel and Power Query, connected straight to the D365 ERP.</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;"><span class="chip">Power Query</span><span class="chip">D365</span><span class="chip">Data quality</span><span class="chip">Built with Claude</span></div>
-          <div style="border-top:1px solid #dde2e8; border-bottom:1px solid #dde2e8; margin:28px 0 36px;"><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:24px; padding:22px 0;"><div><div class="metric">62% &#8594; 94%</div><div class="metriclabel">Measured THC accuracy</div></div><div><div class="metric">12+ hrs</div><div class="metriclabel">Saved every week</div></div><div><div class="metric">$60&#8211;80K</div><div class="metriclabel">Revenue recovered a year (est.)</div></div><div><div class="metric">1,089</div><div class="metriclabel">Missing products found on the first run</div></div></div></div><div class="row"><div class="rowlabel">The problem</div><div class="rowbody">THC is a key reason people buy cannabis, and the potency retailers saw was out of date, missing, or shown as wide ranges. That cost an estimated $15K to $20K a quarter. Stock, inbound POs, sales, promotions, cost and potency all lived in different places, so every weekly flier meant manual cross-checking.</div></div><div class="subhead">How the data flows</div><div style="display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin:8px 0 0;"><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">D365</div><div class="cardsub">Stock, inbound POs, 12-week sales, batches</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Master lists</div><div class="cardsub">Products and a promotions register</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#fff4ec; border:1px solid #f26a21; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Power Query</div><div class="cardsub">Joins it, resolves the selling batch, applies plain-English rules</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Outputs</div><div class="cardsub">Inbound This Week, the weekly flier, the retailer THC upload</div></div></div><p class="note">&#8635; Every upload is checked against the live retailer order form, so accuracy is measured, not assumed.</p><div class="row"><div class="rowlabel">Why a spreadsheet</div><div class="rowbody">The team already lived in Excel. A spreadsheet five teams actually use beats a better tool nobody adopts, so I put the rules in plain-English settings anyone can change, and used Claude to build the formula logic and documentation.</div></div><div class="row"><div class="rowlabel">Who uses it</div><div class="rowbody">Three sales reps, purchasing and store purchasing, every week. Sales gets Inbound This Week every Monday, and the weekly flier builds itself.</div></div><div class="row"><div class="rowlabel">Next</div><div class="rowbody">Feed batch THC straight into the catalogue, track accuracy over time with a target above 94%, and move to a multi-user product system once D365 exposes the batch data directly.</div></div><div style="margin-top:24px;"><figure style="margin:0; border:1px solid #dde2e8; border-radius:8px; overflow:hidden; background:#eef1f4;"><img src="uploads/inbound-this-week-blurred.png" alt="Inbound This Week, the sales team's Monday view" style="display:block; width:100%; height:360px; object-fit:cover; object-position:left top;"><figcaption class="caption">Inbound This Week, the sales team's Monday view</figcaption></figure></div>
-        </div>
-      </div>
-    </article>
-    
-    <article style="border-top:1px solid #dde2e8; padding:56px 0;">
-      <div>
-        <div class="num">03</div>
-        <div style="min-width:0;">
-          <h3 class="h3">Wholesale ordering portal: a working prototype, built end to end</h3>
-          <p class="lede">A rebuild of the B2B portal licensed retailers use to order from Open Fields, designed around how buyers actually restock. When developer layoffs pushed the launch back about 18 months, I researched it, designed it and built a working prototype myself, storefront to back office.</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;"><span class="chip">Working prototype</span><span class="chip">B2B commerce</span><span class="chip">Buyer research</span><span class="chip">React</span><span class="chip">Built with Claude</span></div>
-          <div style="border-top:1px solid #dde2e8; border-bottom:1px solid #dde2e8; margin:28px 0 36px;"><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:24px; padding:22px 0;"><div><div class="metric">8</div><div class="metriclabel">Working screens, storefront to back office</div></div><div><div class="metric">16</div><div class="metriclabel">Buyers surveyed (42 of 152 stores)</div></div><div><div class="metric">1 grid</div><div class="metriclabel">Order for every store in one step</div></div><div><div class="metric">0</div><div class="metriclabel">Dev tickets to change the home page</div></div></div></div><div style="display:flex; gap:12px; flex-wrap:wrap; margin:-8px 0 36px;"><a class="btn" href="https://open-fields-wholesale-portal.vercel.app/start">Try the live prototype &#8599;</a><a href="https://github.com/Tones01/wholesale-portal-prototype" style="display:inline-flex; align-items:center; font-size:15px; color:#0c2236; padding:10px 4px;">View the code on GitHub &#8599;</a></div><div class="row"><div class="rowlabel">The problem</div><div class="rowbody">Buyers restock on a schedule, but the old portal made them scroll a flat catalogue across 62 producers to rebuild the same order every week. Deals and new arrivals were easy to miss, so buyers leaned on their rep for things the portal should handle. Every change to the home page meant a ticket in the vendor's queue.</div></div><div class="row"><div class="rowlabel">Research to requirements</div><div class="rowbody">I surveyed buyers, combined it with the complaint log and a competitor review, and turned it into a short requirements roadmap. Then I built the prototype so people could click through the answer instead of reading about it.</div></div><div class="row"><div class="rowlabel">What it does</div><div class="rowbody">Buyers sign in, browse deals and collections, filter by category, and order a product for all their stores in one grid. Their account shows balances, invoices, credit limits, deliveries and notices for each store or combined. Behind it, the order desk works a queue, and the team runs the catalogue, tags, collections and sale prices.</div></div><div class="subhead">Merchandising without dev tickets</div><div style="display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin:8px 0 0;"><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Team sets tags and sales</div><div class="cardsub">Percent off, dates, and who funds it</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#fff4ec; border:1px solid #f26a21; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Smart collections</div><div class="cardsub">Fill themselves from rules: tag, category, producer, on sale</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Home page</div><div class="cardsub">Updates on its own, in the order the team sets</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Buyers see it</div><div class="cardsub">Sale badge, crossed-out price and end date everywhere</div></div></div><div class="subhead">The order desk, as it works today</div><div style="display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin:8px 0 0;"><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Submitted</div><div class="cardsub">Buyer places the order</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Claimed</div><div class="cardsub">Someone on the desk owns it</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#fff4ec; border:1px solid #f26a21; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Entered</div><div class="cardsub">Keyed into the ERP</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Confirmed</div><div class="cardsub">Buyer sees it's locked in</div></div></div><p class="note">Built to port straight into the current system: the queue follows the same steps the order desk uses today, ending with the order keyed into D365, so it can go live without replacing anything in the back office.</p><div class="row"><div class="rowlabel">Design decisions</div><div class="rowbody">Desktop first, phone friendly: buyers place big multi-store orders at a desk, so screens are dense and scannable on a laptop, and still work on a phone. Multi-store first: pricing, ordering, invoices and notices all work per store or rolled up, because that is how chain retailers buy. Everything a buyer sees is driven by data the team controls, not hard-coded.</div></div><div class="row"><div class="rowlabel">Behind it</div><div class="rowbody">For the production version, I built a Supabase database where each buyer can only see their own stores, enforced in the database, and a price resolver that picks the best active deal and records which one won. pgTAP tests cover every security and pricing rule.</div></div><div class="row"><div class="rowlabel">Who uses it</div><div class="rowbody">It is a clickable prototype with sample data: no real products, prices or orders. It is how I show the team and buyers what to build, before anyone writes production code.</div></div>
-        </div>
-      </div>
-    </article>
-    
-    <article style="border-top:1px solid #dde2e8; padding:56px 0;">
-      <div>
-        <div class="num">04</div>
-        <div style="min-width:0;">
-          <h3 class="h3">Reporting and automation on D365</h3>
-          <p class="lede">The plumbing work: getting clean numbers out of the ERP and into the hands of the people who need them, without anyone exporting a spreadsheet by hand.</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;"><span class="chip">Power BI</span><span class="chip">Power Automate</span><span class="chip">D365 trade agreements</span><span class="chip">SOPs</span></div>
-          <div class="subhead">From ERP to the people who need it</div><div style="display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin:8px 0 0;"><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">D365</div><div class="cardsub">PO headers and lines, sales invoices, cost history</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#fff4ec; border:1px solid #f26a21; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Power BI model</div><div class="cardsub">Refreshes daily, no manual exports</div></div><div aria-hidden="true" style="display:flex; align-items:center; font-size:18px; color:#7a8591;">&#8594;</div><div style="flex:1 1 150px; min-width:150px; background:#ffffff; border:1px solid #dde2e8; border-radius:8px; padding:14px 16px;"><div class="cardtitle">Reports</div><div class="cardsub">Incoming POs for receiving, sales, margin by product</div></div></div><div class="row"><div class="rowlabel">Power BI</div><div class="rowbody">Built semantic models on D365 data for incoming purchase orders, sales and margin. Before trusting the cost numbers, I matched them against D365's own gross margin by item report.</div></div><div class="row"><div class="rowlabel">Promotions in D365</div><div class="rowbody">Wrote, tested and ran the team's SOP for promotion trade agreement journals, with an Excel template that pastes straight into D365, so promos go in the same way every time.</div></div><div class="row"><div class="rowlabel">Partner emails</div><div class="rowbody">Power Automate flows that send automated emails to partners. The flow logic is done; the email content is being finalized.</div></div><div class="row"><div class="rowlabel">Who uses it</div><div class="rowbody">The promotion SOP is in use. The Power BI reports are being rebuilt for the team, and the partner emails roll out once the copy is final.</div></div>
-        </div>
-      </div>
-    </article>
-    
-    <article style="border-top:1px solid #dde2e8; padding:56px 0;">
-      <div>
-        <div class="num">05</div>
-        <div style="min-width:0;">
-          <h3 class="h3">In-house delivery: an operations win, not a software one</h3>
-          <p class="lede">Shipping through third-party carriers was a growing cost. With the warehouse manager, I mapped the routes, built the business case, and sourced and implemented Onfleet to run our own delivery.</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;"><span class="chip">Business case</span><span class="chip">Route mapping</span><span class="chip">Onfleet</span><span class="chip">Operations</span></div>
-          <div style="border-top:1px solid #dde2e8; border-bottom:1px solid #dde2e8; margin:28px 0 36px;"><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:24px; padding:22px 0;"><div><div class="metric">12%</div><div class="metriclabel">Less spent on shipping for every dollar sold</div></div><div><div class="metric">Rising</div><div class="metriclabel">Third-party carrier rates over the same period</div></div></div></div><div style="margin:0 0 40px;">
-          <div role="img" aria-label="Shipping now costs 88% of what it did for every dollar sold, 12% less than before" style="display:flex; height:14px; border-radius:99px; overflow:hidden;">
-            <div style="flex:0 0 88%; background:#c3cad3;"></div>
-            <div style="flex:0 0 12%; background:#f26a21;"></div>
+      <details class="case">
+        <summary>
+          <span class="num">01</span>
+          <span>
+            <h3 class="ctitle">SK Cannabis Connect: a trade show built around relationships</h3>
+            <p class="cdesc">A one-day show with a hand-picked group of licensed producers, free entry for retailers, and a night event that turned introductions into partnerships.</p>
+            <span class="chips"><span class="chip">Trade events</span><span class="chip">Partner relations</span><span class="chip">Sponsorship</span><span class="chip">Event production</span></span>
+          </span>
+          <span class="toggle"><span class="when-closed">Read case study</span><span class="when-open">Close</span><span class="chev" aria-hidden="true">&#8595;</span></span>
+        </summary>
+        <div class="body">
+          <div class="stats metrics">
+            <div><div class="metric">150</div><div class="metriclabel">Attendees</div></div>
+            <div><div class="metric">~75 of 200</div><div class="metriclabel">Saskatchewan retailers in the room</div></div>
+            <div><div class="metric">20</div><div class="metriclabel">Supplier partners</div></div>
+            <div><div class="metric">$15,000</div><div class="metriclabel">Raised for the Regina Humane Society</div></div>
           </div>
-          <div style="display:flex; justify-content:space-between; gap:16px; margin-top:10px; font-size:13px; color:#5b6775;">
-            <span>Shipping cost for every dollar sold, today</span>
-            <span style="color:#0c2236; font-weight:600;">12% less than before</span>
+          <div class="row"><div class="rowlabel">My role</div><div class="rowbody">Lead. Ran the event end to end with a team of three: supplier selection, budget, sponsorship, marketing and the night program, on a $25,000 budget.</div></div>
+          <div class="row"><div class="rowlabel">The problem</div><div class="rowbody">Cannabis trade shows lacked personality and connection. Rooms were full, but often with the wrong people. Brands wanted to get in front of the buyers actually making decisions, and then stay in conversation with them.</div></div>
+          <div class="row"><div class="rowlabel">What I did</div><div class="rowbody"><p>Invested in relationships instead of floor space. I curated the group of licensed producers and redirected marketing spend so attendance was free for both suppliers and retailers. A daytime trade show was followed by a night networking event with entertainment, as a thank-you to everyone in the room.</p><p>I produced everything around it: invitations and supplier emails, registration, sponsorship packages, run sheets, speaker scripts and the recap. Sponsorship brought in $7,500, and a charity campaign with two partner brands raised $15,000 for the Regina Humane Society.</p></div></div>
+          <div class="row"><div class="rowlabel">The outcome</div><div class="rowbody">Roughly 75 of Saskatchewan's 200 retailers attended, new partnerships came out of the night, and the show is now a yearly fixture for Open Fields.</div></div>
+          <div class="pics">
+            <figure><img src="uploads/skcc-trade-show.jpg" alt="Retail buyers and supplier reps talking on the trade show floor" loading="lazy"><figcaption>The trade show floor</figcaption></figure>
+            <figure><img src="uploads/skcc-night-event.jpg" alt="Guests at the evening event raising their hands during the program" loading="lazy"><figcaption>The night event</figcaption></figure>
           </div>
-          <p class="note" style="margin:16px 0 0;">The cut held while third-party carriers raised their rates, so the in-house routes did more than the net number shows.</p>
-        </div><div class="row"><div class="rowlabel">The thinking</div><div class="rowbody">I measured shipping against sales, not as a dollar total, because the total grows whenever the business grows. That shows whether delivery actually got cheaper. Moving routes in-house brought it down 12%, even while carriers raised their rates.</div></div><div class="row"><div class="rowlabel">Who uses it</div><div class="rowbody">Open Fields' in-house delivery routes run on it.</div></div><div class="row"><div class="rowlabel">Next</div><div class="rowbody">Shift more volume from carriers to our own routes, where the numbers support it.</div></div>
+          <blockquote class="quote">
+            <p>&ldquo;Open Fields Connect was incredibly helpful for connecting with the LP partners we have at Open Fields. I really appreciated how early the OF team communicated details, how quickly they replied to questions, and the genuine care they have for their customers. Cody, Richard, Ethan, and the entire team have been terrific to work with!&rdquo;</p>
+            <cite>Jason Keeling, President, Grassbar Cannabis</cite>
+          </blockquote>
         </div>
-      </div>
-    </article>
-  </section>
+      </details>
 
-  <section id="timeline" style="background:#eef1f4; border-top:1px solid #dde2e8; border-bottom:1px solid #dde2e8;">
-    <div class="wrap" style="padding-top:88px; padding-bottom:88px;">
-      <div class="sechead">
-        <h2 class="h2">AI timeline</h2>
-        <span class="eyebrow">User, builder, then systems</span>
+      <details class="case">
+        <summary>
+          <span class="num">02</span>
+          <span>
+            <h3 class="ctitle">Farm to Garden: launching the one-yard garden bag</h3>
+            <p class="cdesc">A new product with a new delivery model: a one-yard bag of soil dropped in your backyard. The campaign had to explain the format and make ordering feel as easy as the promise.</p>
+            <span class="chips"><span class="chip">Product launch</span><span class="chip">Positioning</span><span class="chip">Multi-channel campaign</span><span class="chip">Influencer</span></span>
+          </span>
+          <span class="toggle"><span class="when-closed">Read case study</span><span class="when-open">Close</span><span class="chev" aria-hidden="true">&#8595;</span></span>
+        </summary>
+        <div class="body">
+          <div class="stats metrics">
+            <div><div class="metric">Sold out</div><div class="metriclabel">First production run</div></div>
+            <div><div class="metric">4</div><div class="metriclabel">Channels</div></div>
+            <div><div class="metric">$500K &rarr; $1M</div><div class="metriclabel">Brand revenue while I managed it</div></div>
+          </div>
+          <div class="row"><div class="rowlabel">My role</div><div class="rowbody">Brand Manager at Westbow Group. Pitched the positioning to the GM, owned the campaign end to end, and worked alongside channel specialists on execution, writing the email program and building the new customer journeys myself.</div></div>
+          <div class="row"><div class="rowlabel">The problem</div><div class="rowbody">Nobody was asking for a one-yard bag of soil, because nobody knew it existed. Bulk soil meant a truck, a driveway and a shovel. The product removed all three, but only if people understood the format quickly enough to try it.</div></div>
+          <div class="row"><div class="rowlabel">The positioning</div><div class="rowbody">&ldquo;One-yard bulk garden bag, delivered right to your backyard. Limited dates.&rdquo; No mess, no fuss. Scarcity did the work on timing, and the doorstep promise did the work on convenience.</div></div>
+          <div class="row"><div class="rowlabel">What I did</div><div class="rowbody">Ran a four-channel launch: paid social to build awareness of the format, Google Ads to catch people already searching for soil delivery, email to work the customer list against the limited dates, and influencer partnerships with local gardeners showing the bag arriving and being used. The creative led with the delivery moment, not the product spec.</div></div>
+          <div class="row"><div class="rowlabel">The outcome</div><div class="rowbody">The first production run sold out, and the delivery model proved worth repeating. It was part of a wider repositioning of the brand from technical and science-led to consumer-friendly, during which social following grew over 100% in six months and online conversion rose 30%.</div></div>
+          <figure style="max-width:520px;"><img src="uploads/garden-bag-delivery.jpg" alt="A one-yard garden bag being lifted by crane from a delivery truck into a backyard" loading="lazy"><figcaption>The delivery moment the campaign was built around</figcaption></figure>
+        </div>
+      </details>
+
+      <details class="case">
+        <summary>
+          <span class="num">03</span>
+          <span>
+            <h3 class="ctitle">A wholesale ordering portal, designed around how buyers restock</h3>
+            <p class="cdesc">Research with retail buyers, requirements the team could act on, and a working prototype of the ordering experience and the back office behind it.</p>
+            <span class="chips"><span class="chip">UX research</span><span class="chip">Requirements</span><span class="chip">Prototyping</span><span class="chip">B2B e-commerce</span></span>
+          </span>
+          <span class="toggle"><span class="when-closed">Read case study</span><span class="when-open">Close</span><span class="chev" aria-hidden="true">&#8595;</span></span>
+        </summary>
+        <div class="body">
+          <div class="stats metrics">
+            <div><div class="metric">42</div><div class="metriclabel">Stores represented in buyer research</div></div>
+            <div><div class="metric">NPS 37.5</div><div class="metriclabel">Starting point from the buyer survey</div></div>
+            <div><div class="metric">1 grid</div><div class="metriclabel">To order every size for every store</div></div>
+          </div>
+          <div class="row"><div class="rowlabel">My role</div><div class="rowbody">Owned everything except production development: buyer research, requirements, roadmap and the backlog with the outside development team. I worked across sales, purchasing, finance and IT, then built the prototype myself with AI.</div></div>
+          <div class="row"><div class="rowlabel">The problem</div><div class="rowbody">Retailers restock on a schedule, but the old portal made them hunt through hundreds of products to rebuild the same order every week. Sales were hard to spot, product details were often wrong, and multi-store buyers had to place the same order store by store.</div></div>
+          <div class="row"><div class="rowlabel">Research</div><div class="rowbody">Surveyed buyers representing 42 stores and read through past complaints. Finding products, seeing what's on sale and trusting product details came up most. I ran working sessions with internal teams to turn common themes into requirements, then took each iteration to top buyers for feedback.</div></div>
+          <div class="row"><div class="rowlabel">Designed for two buyers</div><div class="rowbody">About half of buyers are small shops that browse, so they get a guided home with deals, new arrivals and reorder shortcuts. The other half are multi-store chains that know what they want, so they get speed: one grid for every size and every store, and one order per store on submit, which matches how the warehouse ships.</div></div>
+          <div class="row"><div class="rowlabel">Status</div><div class="rowbody">The production portal is waiting on the development team's capacity. Rather than wait, I built a clickable prototype of both sides so the team could react to something real. Try it below.</div></div>
+          <div class="screens">
+            <a class="wide" href="https://open-fields-wholesale-portal.vercel.app/start"><img src="uploads/portal-home.jpg" alt="Buyer home page with a featured deal, quick filters and categories" loading="lazy"><div class="cap"><b>Buyer home.</b> Deals, quick filters and categories up front. Open the live prototype &#8599;</div></a>
+            <a href="https://open-fields-wholesale-portal.vercel.app/start"><img src="uploads/portal-flower.jpg" alt="Flower category page with filters and an order button on each product" loading="lazy"><div class="cap"><b>Category page.</b> Filter, then order without leaving the list.</div></a>
+            <a href="https://open-fields-wholesale-portal.vercel.app/start"><img src="uploads/portal-product.jpg" alt="Product page with a grid of sizes by store for entering case counts" loading="lazy"><div class="cap"><b>Product page.</b> Every size for every store in one grid.</div></a>
+            <a href="https://open-fields-wholesale-portal.vercel.app/start"><img src="uploads/portal-orders.jpg" alt="Back office orders page highlighting the orders that need attention" loading="lazy"><div class="cap"><b>Back office orders.</b> Surfaces the few orders that need a person.</div></a>
+            <a href="https://open-fields-wholesale-portal.vercel.app/start"><img src="uploads/portal-collections.jpg" alt="Merchandising page for setting the collections on the buyer home page" loading="lazy"><div class="cap"><b>Merchandising.</b> The team sets the home page, no developer needed.</div></a>
+          </div>
+          <div class="chips" style="gap:12px;"><a class="btn" href="https://open-fields-wholesale-portal.vercel.app/start">Try the live prototype &#8599;</a><a class="btn ghost" href="https://github.com/Tones01/wholesale-portal-prototype">See the code &#8599;</a></div>
+        </div>
+      </details>
+
+      <details class="case">
+        <summary>
+          <span class="num">04</span>
+          <span>
+            <h3 class="ctitle">Product information: accurate THC and a clear view of what's arriving</h3>
+            <p class="cdesc">Retailers were passing over products because the THC they saw was wrong, and sales couldn't see what was coming in. I built one source of product information the whole team could use.</p>
+            <span class="chips"><span class="chip">Data quality</span><span class="chip">Power Query</span><span class="chip">Microsoft Dynamics 365</span><span class="chip">Sales enablement</span></span>
+          </span>
+          <span class="toggle"><span class="when-closed">Read case study</span><span class="when-open">Close</span><span class="chev" aria-hidden="true">&#8595;</span></span>
+        </summary>
+        <div class="body">
+          <div class="stats metrics">
+            <div><div class="metric">62% &rarr; 94%</div><div class="metriclabel">Product data accuracy</div></div>
+            <div><div class="metric">12+ hrs</div><div class="metriclabel">Saved every week</div></div>
+            <div><div class="metric">1,089</div><div class="metriclabel">Selling products found missing from the master list</div></div>
+          </div>
+          <div class="row"><div class="rowlabel">My role</div><div class="rowbody">Designer and builder. Excel, Power Query, automated connections to the ERP, and Claude as a build partner for formula logic and documentation.</div></div>
+          <div class="row"><div class="rowlabel">The problem</div><div class="rowbody">THC is a key reason people buy cannabis, and the potency retailers saw was out of date, missing or shown only as wide ranges, so products got passed over. Incoming stock and price changes were locked in the ERP, so sales reps relied on purchasing and couldn't tell customers what was coming. Every weekly flier meant manual cross-checking.</div></div>
+          <div class="row"><div class="rowlabel">What I built</div><div class="rowbody"><p>A pipeline that finds each product's current batch and pulls its actual THC, CBD and package date, standardises the formats, and checks the result against the live retailer order form, so accuracy is measured, not assumed.</p><p>A catalogue workbook that connects to the ERP for stock, incoming orders and sales, keeps one master product list, and tags every product automatically (new, restocking, on promotion, top seller). Every Monday, sales gets "Inbound This Week" and the weekly flier builds itself.</p></div></div>
+          <div class="row"><div class="rowlabel">Why a spreadsheet</div><div class="rowbody">The team already lived in Excel. A spreadsheet five teams actually use beats a better tool nobody adopts, so I wrote the business rules as plain-English settings anyone can change.</div></div>
+          <div class="row"><div class="rowlabel">The outcome</div><div class="rowbody">Product data accuracy went from 62% to 94%, and retailers now see real batch potency instead of generic ranges. Three sales reps, purchasing and store buyers rely on it every week, and it needed no new software, licences or developers.</div></div>
+          <figure><img src="uploads/inbound-this-week-blurred.png" alt="Inbound This Week workbook, with product rows blurred" loading="lazy" style="width:100%; height:300px; object-fit:cover; object-position:left top;"><figcaption>Inbound This Week, the sales team's Monday view. Product details blurred.</figcaption></figure>
+        </div>
+      </details>
+
+      <details class="case">
+        <summary>
+          <span class="num">05</span>
+          <span>
+            <h3 class="ctitle">Reporting and automation on Dynamics 365</h3>
+            <p class="cdesc">Getting clean numbers out of the ERP and into the hands of the people who need them, without anyone exporting a spreadsheet by hand.</p>
+            <span class="chips"><span class="chip">Power BI</span><span class="chip">Power Automate</span><span class="chip">D365 promotions</span><span class="chip">SOPs</span></span>
+          </span>
+          <span class="toggle"><span class="when-closed">Read case study</span><span class="when-open">Close</span><span class="chev" aria-hidden="true">&#8595;</span></span>
+        </summary>
+        <div class="body">
+          <div class="flow" role="img" aria-label="Data flows from D365 into a Power BI model, then out to reports for receiving, sales and margin">
+            <div class="node"><b>D365</b><span>Purchase orders, sales invoices, cost history</span></div><div class="arrow" aria-hidden="true">&rarr;</div>
+            <div class="node hot"><b>Power BI model</b><span>Refreshes daily, no manual exports</span></div><div class="arrow" aria-hidden="true">&rarr;</div>
+            <div class="node"><b>Reports</b><span>Incoming orders for receiving, sales, margin by product</span></div>
+          </div>
+          <div class="row"><div class="rowlabel">Power BI</div><div class="rowbody">Built models on D365 data for incoming purchase orders, sales and margin. Before trusting the cost numbers, I matched them against D365's own gross margin report.</div></div>
+          <div class="row"><div class="rowlabel">Promotions</div><div class="rowbody">Wrote, tested and ran the team's process for loading promotions into D365, with an Excel template that pastes straight in, so promotions go in the same way every time.</div></div>
+          <div class="row"><div class="rowlabel">Partner reports</div><div class="rowbody">A Power Automate flow that sends a weekly sales and inventory report to 64 supplier partners, saving about two hours a week.</div></div>
+          <div class="row"><div class="rowlabel">Roadmap</div><div class="rowbody">Wrote Open Fields' 2027 Data, Technology and IT roadmap around one goal: getting sales, marketing, purchasing and the warehouse working from shared data.</div></div>
+        </div>
+      </details>
+
+      <div style="margin-top:40px;">
+        <div class="eyebrow" style="margin-bottom:10px;">Also</div>
+        <div class="also"><b>Chalk Salon &amp; Co.</b><span>Rebuilt a Saskatoon salon's Shopify site for a paying client, with SEO set up around local bookings. Since launch, site and search traffic rose about 30% and booking clicks 10 to 15%.</span></div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:28px; margin-top:32px;"><div style="flex:1 1 200px; min-width:200px; border-top:1px solid #dde2e8; padding-top:16px;"><div class="year">2022</div><div class="cardtitle" style="margin:8px 0 6px;">Day-one user</div><div class="cardsub">ChatGPT from launch, for research, writing and analysis.</div></div><div style="flex:1 1 200px; min-width:200px; border-top:1px solid #dde2e8; padding-top:16px;"><div class="year">2023&#8211;24</div><div class="cardtitle" style="margin:8px 0 6px;">Systems for a team</div><div class="cardsub">Built a Notion campaign tracking dashboard at Westbow and ran the campaign reporting.</div></div><div style="flex:1 1 200px; min-width:200px; border-top:1px solid #dde2e8; padding-top:16px;"><div class="year">2024&#8211;26</div><div class="cardtitle" style="margin:8px 0 6px;">Building with AI</div><div class="cardsub">Claude as a build partner at Open Fields: the product data platform, then the portal build.</div></div><div style="flex:1 1 200px; min-width:200px; border-top:1px solid #dde2e8; padding-top:16px;"><div class="year">2026</div><div class="cardtitle" style="margin:8px 0 6px;">AI wired into real systems</div><div class="cardsub">Shopify through MCP, a purchasing agent with its own MCP server, and evals next.</div></div></div>
     </div>
   </section>
 
-  <section id="also" class="wrap" style="padding-top:96px; padding-bottom:96px;">
-    <div class="sechead" style="margin-bottom:16px;">
-      <h2 class="h2">Also</h2>
-      <span class="eyebrow">Earlier and side work</span>
+  <section id="experience" class="wrap" style="padding-top:80px; padding-bottom:40px;">
+    <div class="sechead"><h2>Experience</h2><a class="btn ghost" href="https://open-fields-wholesale-portal.vercel.app/resume">View resume</a></div>
+    <div class="job">
+      <div class="years">2024 to now</div>
+      <div><p class="role">Marketing Manager</p><p class="org">Open Fields Distribution, Saskatoon</p>
+        <ul>
+          <li>Came back under new leadership and grew the role from marketing into product, ERP and technology work.</li>
+          <li>Created SK Cannabis Connect and produce the weekly catalogue, retailer emails and launch plans for new and switching suppliers.</li>
+          <li>Own the B2B ordering portal from research to roadmap, and the 2027 technology roadmap.</li>
+          <li>Built the 2027 sales and P&amp;L budget for Saskatchewan and Manitoba and a $150K marketing plan.</li>
+          <li>Helped launch in-house delivery with the warehouse manager, cutting shipping cost from 0.85% to 0.75% of sales.</li>
+        </ul></div>
     </div>
-    <div style="border-top:1px solid #dde2e8; padding:18px 0; display:flex; gap:24px; flex-wrap:wrap; align-items:baseline;"><div class="cardtitle" style="flex:0 0 260px;">Chalk Salon &amp; Co.</div><div class="rowbody" style="flex:1 1 320px;">Rebuilt and launched a Saskatoon salon's Shopify theme using Claude with the Shopify MCP, with SEO set up around local bookings.</div></div><div style="border-top:1px solid #dde2e8; padding:18px 0; display:flex; gap:24px; flex-wrap:wrap; align-items:baseline;"><div class="cardtitle" style="flex:0 0 260px;">SK Cannabis Connect</div><div class="rowbody" style="flex:1 1 320px;">Led Open Fields' trade show end to end on a $25K budget with a team of three. Now an annual event.</div></div><div style="border-top:1px solid #dde2e8; padding:18px 0; display:flex; gap:24px; flex-wrap:wrap; align-items:baseline;"><div class="cardtitle" style="flex:0 0 260px;">Farm to Garden Organics</div><div class="rowbody" style="flex:1 1 320px;">As brand manager at Westbow, repositioned the brand for consumers. Social following grew over 100% in six months and online conversion rose 30%.</div></div><div style="border-top:1px solid #dde2e8; padding:18px 0; display:flex; gap:24px; flex-wrap:wrap; align-items:baseline;"><div class="cardtitle" style="flex:0 0 260px;">Vendasta</div><div class="rowbody" style="flex:1 1 320px;">Coordinated marketing for 35 agency partners: website builds, social posting and reputation management.</div></div>
+    <div class="job">
+      <div class="years">2023 to 2024</div>
+      <div><p class="role">Brand Manager</p><p class="org">Westbow Group of Companies</p>
+        <ul>
+          <li>Repositioned Farm to Garden Organics for consumers; revenue grew from about $500K to $1M.</li>
+          <li>Managed about $10K a month in digital ads plus billboards and bus ads, and worked with an outside agency to clean up paid campaigns.</li>
+          <li>Wrote campaign plans for approval and directed creative with the design team.</li>
+        </ul></div>
+    </div>
+    <div class="job">
+      <div class="years">2022 to 2023</div>
+      <div><p class="role">Sales Representative</p><p class="org">Open Fields Distribution, Saskatoon</p>
+        <ul>
+          <li>Grew my book of retail accounts about 18% year over year.</li>
+          <li>Matched supplier partners with retailers to create new listings, and ran quarterly sales calls with store buyers.</li>
+        </ul></div>
+    </div>
+    <div class="job">
+      <div class="years">2020 to 2021</div>
+      <div><p class="role">Marketing Coordinator</p><p class="org">Vendasta, Saskatoon</p>
+        <ul><li>Coordinated website builds, social posting and reputation management for 35 agency partners.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap" style="padding-top:60px; padding-bottom:80px;">
+    <h2 style="margin-bottom:24px;">About</h2>
+    <div class="about">
+      <div>
+        <p>The best channel marketing makes the partner look good first. I've spent much of my career on the distribution side, where the customer is a buyer, a retailer or a supplier, and the job is giving them a reason and a way to sell.</p>
+        <p>I'm most useful when a program has to work across a lot of partners at once and someone needs to own both the relationships and the spreadsheet behind them. I use AI to build fast, then ship whatever the team will actually adopt.</p>
+        <p>Bachelor of Commerce in Marketing, University of Saskatchewan. Based in Saskatoon.</p>
+      </div>
+      <div class="skills">
+        <div class="skill"><b>Programs and campaigns</b><span>Product launches, positioning, email, paid social, Google Ads, influencer, content</span></div>
+        <div class="skill"><b>Partners and events</b><span>Supplier and retailer relationships, trade show production, sponsorship, partner communication</span></div>
+        <div class="skill"><b>Operations and data</b><span>Budgets and P&amp;L, requirements and roadmaps, reporting, process design</span></div>
+        <div class="skill"><b>Tools</b><span>Microsoft Dynamics 365, Power BI, Power Query, Power Automate, Excel, HubSpot, Klaviyo, Figma, Shopify, Notion, Claude</span></div>
+      </div>
+    </div>
   </section>
 
   <section id="contact" style="border-top:1px solid #dde2e8;">
-    <div class="wrap" style="padding-top:88px; padding-bottom:48px; display:flex; flex-wrap:wrap; gap:48px; align-items:flex-end; justify-content:space-between;">
-      <div style="flex:1 1 460px; min-width:0;">
-        <p style="font-size:40px; font-weight:600; line-height:1.1; letter-spacing:-0.025em; margin:0 0 16px; max-width:18ch;">Let's build something people use.</p>
-        <p class="lede" style="margin:0;">Open to AI operations, automation and business systems roles. Based in Saskatoon, open to remote across Canada.</p>
+    <div class="wrap" style="padding-top:80px; padding-bottom:48px; display:flex; flex-wrap:wrap; gap:40px; align-items:flex-end; justify-content:space-between;">
+      <div style="flex:1 1 420px;">
+        <h2 style="font-size:40px; margin-bottom:14px;">Let's build something people use.</h2>
+        <p class="lede" style="margin:0;">Open to marketing operations, operations and product roles. Based in Saskatoon, open to remote across Canada.</p>
       </div>
-      <div style="flex:0 1 360px; display:flex; flex-direction:column; gap:12px;">
+      <div style="flex:0 1 340px; display:flex; flex-direction:column; gap:12px;">
         <a class="btn" href="mailto:ethan.tonnies@gmail.com">ethan.tonnies@gmail.com</a>
-        <a href="https://www.linkedin.com/in/ethan-tonnies-133630196/" style="font-size:15px; color:#0c2236;">LinkedIn &#8599;</a>
-         <a href="https://open-fields-wholesale-portal.vercel.app/resume" style="font-size:15px; color:#0c2236;">Resume &#8599;</a>
-         <a href="https://github.com/Tones01" style="font-size:15px; color:#0c2236;">github.com/Tones01 &#8599;</a>
+        <a href="https://www.linkedin.com/in/ethan-tonnies-133630196/" style="font-size:15px;">LinkedIn &#8599;</a>
+        <a href="https://open-fields-wholesale-portal.vercel.app/resume" style="font-size:15px;">Resume &#8599;</a>
+        <a href="https://github.com/Tones01" style="font-size:15px;">GitHub &#8599;</a>
       </div>
     </div>
-    <div class="wrap" style="padding-top:20px; padding-bottom:32px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:#5b6775; border-top:1px solid #dde2e8;">
-      <span>Ethan Tonnies</span>
-      <span>&#169; 2026</span>
-    </div>
+    <div class="wrap" style="padding-bottom:32px; font-size:13px; color:#5b6775;">Ethan Tonnies · Saskatoon, SK</div>
   </section>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":9000}}'>
-class Component extends DCLogic {
-  renderVals() {
-    return {};
-  }
-}
-</script>
+</main>
 </body>
 </html>
