@@ -54,6 +54,10 @@
   details[open] .toggle .chev { transform:rotate(180deg); }
   details.case > summary:hover .toggle { border-color:#0c2236; }
   .body { padding:0 0 48px 76px; }
+  .cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:32px; }
+  .demo-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:0 0 32px 76px; margin-top:-12px; }
+  .demo-row .note { font-size:14px; color:#5b6775; }
+  details.case[open] + .demo-row { display:none; }
   .stats { border-top:1px solid #dde2e8; border-bottom:1px solid #dde2e8; padding:22px 0; margin:0 0 32px; }
   .row { display:flex; flex-wrap:wrap; gap:6px 32px; margin:0 0 22px; }
   .rowlabel { flex:0 0 150px; font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding-top:4px; }
@@ -106,6 +110,7 @@
     .num { padding-top:0; }
     .ctitle { font-size:22px; }
     .body { padding:0 0 36px; }
+    .demo-row { padding:0 0 28px; margin-top:-8px; }
     .pics, .screens { grid-template-columns:1fr; }
     .pics img { height:220px; }
     .job, .about, .also { grid-template-columns:1fr; }
@@ -127,6 +132,7 @@
     <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Marketing, operations and systems · Saskatoon, SK</div>
     <h1>Programs, events and the systems behind them.</h1>
     <p class="lede">I work the B2B side of marketing and operations: launching products, running trade events, and building the systems that keep sales, purchasing and the warehouse working from the same numbers. Six years across a cannabis distributor, a consumer brand group and a SaaS company.</p>
+    <div class="cta"><a class="btn" href="https://open-fields-wholesale-portal.vercel.app/start">Try the live demo &#8599;</a><a class="btn ghost" href="#work">See my work &#8595;</a></div>
   </section>
 
   <section id="work" style="background:#f6f8fa; padding:80px 0;">
@@ -166,6 +172,7 @@
           <div class="chips" style="gap:12px;"><a class="btn" href="https://open-fields-wholesale-portal.vercel.app/start">Try the live prototype &#8599;</a><a class="btn ghost" href="https://github.com/Tones01/wholesale-portal-prototype">See the code &#8599;</a></div>
         </div>
       </details>
+      <div class="demo-row"><a class="btn" href="https://open-fields-wholesale-portal.vercel.app/start">Try the live demo &#8599;</a><span class="note">A working prototype with a 3-minute guided tour</span></div>
       <details class="case">
         <summary>
           <span class="num">02</span>
